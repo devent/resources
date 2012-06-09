@@ -2,7 +2,7 @@ package com.anrisoftware.resources.binary.maps;
 
 import com.anrisoftware.resources.binary.api.BinariesMap;
 import com.anrisoftware.resources.binary.api.BinariesMapFactory;
-import com.anrisoftware.resources.binary.api.BundlesMap;
+import com.anrisoftware.resources.maps.ResourcesDefaultBundlesMapModule;
 import com.google.inject.AbstractModule;
 import com.google.inject.assistedinject.FactoryModuleBuilder;
 
@@ -21,7 +21,7 @@ public class BinariesResourcesMapsModule extends AbstractModule {
 
 	@Override
 	protected void configure() {
-		bind(BundlesMap.class).to(DefaultBundlesMap.class);
+		install(new ResourcesDefaultBundlesMapModule());
 		install(new FactoryModuleBuilder().implement(BinariesMap.class,
 				DefaultBinariesMap.class).build(BinariesMapFactory.class));
 	}

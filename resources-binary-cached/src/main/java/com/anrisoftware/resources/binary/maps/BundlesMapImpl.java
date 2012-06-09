@@ -11,7 +11,7 @@ import javax.inject.Inject;
 import javax.inject.Named;
 
 import com.anrisoftware.resources.api.BinaryResource;
-import com.anrisoftware.resources.binary.api.BinariesCacheKey;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
 import com.anrisoftware.resources.binary.api.BinariesMap;
 import com.anrisoftware.resources.binary.api.BinariesMapFactory;
 import com.anrisoftware.resources.binary.api.BundlesMap;
@@ -60,7 +60,7 @@ class BundlesMapImpl implements BundlesMap {
 		return binaries;
 	}
 
-	private Cache<BinariesCacheKey, BinaryResource> createCache() {
+	private Cache<BinaryResourceKey, BinaryResource> createCache() {
 		return cacheFactory.create();
 	}
 }

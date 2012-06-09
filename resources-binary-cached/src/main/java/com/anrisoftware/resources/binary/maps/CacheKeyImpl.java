@@ -5,10 +5,11 @@ import java.util.Locale;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.lang.builder.ToStringBuilder;
 
-import com.anrisoftware.resources.binary.api.BinariesCacheKey;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
 
 @SuppressWarnings("serial")
-class CacheKeyImpl implements BinariesCacheKey {
+class CacheKeyImpl implements BinaryResourceKey {
 
 	private int hashCode;
 

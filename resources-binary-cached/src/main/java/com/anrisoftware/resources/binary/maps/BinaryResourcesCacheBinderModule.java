@@ -5,7 +5,7 @@ import static com.google.inject.name.Names.named;
 import javax.cache.Cache;
 
 import com.anrisoftware.resources.api.BinaryResource;
-import com.anrisoftware.resources.binary.api.BinariesCacheKey;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
 import com.google.inject.AbstractModule;
 
 /**
@@ -23,7 +23,7 @@ import com.google.inject.AbstractModule;
 public class BinaryResourcesCacheBinderModule extends AbstractModule {
 
 	public interface CacheFactory {
-		Cache<BinariesCacheKey, BinaryResource> create();
+		Cache<BinaryResourceKey, BinaryResource> create();
 	}
 
 	public static final String BINARIES_CACHE_FACTORY = "binaries-cache-factory";

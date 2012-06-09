@@ -20,7 +20,7 @@ public interface BinariesCachedMap extends BinariesMap {
 	 * @param cache
 	 *            the {@link Cache}.
 	 */
-	void setCache(Cache<BinariesCacheKey, BinaryResource> cache);
+	void setCache(Cache<BinaryResourceKey, BinaryResource> cache);
 
 	/**
 	 * Sets the resource bundle base name. It is used to identify the cache

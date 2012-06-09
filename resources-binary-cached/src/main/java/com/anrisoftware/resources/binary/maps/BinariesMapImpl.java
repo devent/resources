@@ -6,8 +6,9 @@ import javax.cache.Cache;
 import javax.inject.Inject;
 
 import com.anrisoftware.resources.api.BinaryResource;
-import com.anrisoftware.resources.binary.api.BinariesCacheKey;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
 import com.anrisoftware.resources.binary.api.BinariesCachedMap;
+import com.anrisoftware.resources.binary.api.BinaryResourceKey;
 
 /**
  * <p>
@@ -21,7 +22,7 @@ class BinariesMapImpl implements BinariesCachedMap {
 
 	private final BinariesMapLogger log;
 
-	private Cache<BinariesCacheKey, BinaryResource> cache;
+	private Cache<BinaryResourceKey, BinaryResource> cache;
 
 	private String baseName;
 
@@ -33,7 +34,7 @@ class BinariesMapImpl implements BinariesCachedMap {
 	}
 
 	@Override
-	public void setCache(Cache<BinariesCacheKey, BinaryResource> cache) {
+	public void setCache(Cache<BinaryResourceKey, BinaryResource> cache) {
 		this.cache = cache;
 	}
 
@@ -57,7 +58,7 @@ class BinariesMapImpl implements BinariesCachedMap {
 	@Override
 	public void putBinary(BinaryResource resource) {
 		String name = resource.getName();
-		BinariesCacheKey key = createKey(name);
+		BinaryResourceKey key = createKey(name);
 		if (!cache.containsKey(key)) {
 			cache.put(key, resource);
 		} else {

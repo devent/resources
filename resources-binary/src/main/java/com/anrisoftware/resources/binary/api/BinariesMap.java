@@ -2,6 +2,7 @@ package com.anrisoftware.resources.binary.api;
 
 import com.anrisoftware.resources.api.BinaryResource;
 import com.anrisoftware.resources.api.ResourcesException;
+import com.anrisoftware.resources.api.ResourcesMap;
 
 /**
  * Puts {@link BinaryResource}s and retrieve them. The resources are identified
@@ -11,7 +12,7 @@ import com.anrisoftware.resources.api.ResourcesException;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.0
  */
-public interface BinariesMap {
+public interface BinariesMap extends ResourcesMap {
 
 	/**
 	 * <p>
@@ -25,7 +26,7 @@ public interface BinariesMap {
 	 * @param resource
 	 *            the {@link BinaryResource} that should be added.
 	 */
-	void putBinary(BinaryResource resource) throws ResourcesException;
+	void putResource(BinaryResource resource) throws ResourcesException;
 
 	/**
 	 * Returns the binary resource from the map with the specified name.
