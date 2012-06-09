@@ -21,7 +21,7 @@ public interface ResourcesMap {
 	 * @param resource
 	 *            the {@link Resource} that should be added.
 	 */
-	void putBinary(Resource resource) throws ResourcesException;
+	void putResource(Resource resource) throws ResourcesException;
 
 	/**
 	 * Returns the resource from the map with the specified key.
@@ -32,7 +32,7 @@ public interface ResourcesMap {
 	 * @return the {@link Resource}, or <code>null</code> if no such resource
 	 *         was found in the map.
 	 */
-	Resource getBinary(ResourceKey key);
+	Resource getResource(ResourceKey key);
 
 	/**
 	 * Check if the resource with the specified key is in the map.
@@ -43,6 +43,6 @@ public interface ResourcesMap {
 	 * @return <code>true</code> if the resource is in the map,
 	 *         <code>false</code> otherwise.
 	 */
-	boolean haveBinary(ResourceKey key);
+	boolean haveResource(ResourceKey key);
 
 }
