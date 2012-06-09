@@ -14,7 +14,7 @@ import com.google.inject.AbstractModule;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.0
  */
-public class BinariesResourcesMapsModule extends AbstractModule {
+public class ResourcesDefaultBundlesMapModule extends AbstractModule {
 
 	@Override
 	protected void configure() {

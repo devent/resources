@@ -13,9 +13,10 @@ import com.anrisoftware.resources.api.ResourceKey;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.0
  */
-public abstract class AbstractDefaultResourcesMap extends AbstractResourcesMap {
+public abstract class AbstractDefaultResourcesMap<ResourceType extends Resource>
+		extends AbstractResourcesMap<ResourceType> {
 
-	private final Map<ResourceKey, Resource> map;
+	private final Map<ResourceKey, ResourceType> map;
 
 	/**
 	 * Creates the resources map.
@@ -25,12 +26,12 @@ public abstract class AbstractDefaultResourcesMap extends AbstractResourcesMap {
 	}
 
 	@Override
-	protected void put(ResourceKey key, Resource resource) {
+	protected void put(ResourceKey key, ResourceType resource) {
 		map.put(key, resource);
 	}
 
 	@Override
-	public Resource getResource(ResourceKey key) {
+	public ResourceType getResource(ResourceKey key) {
 		return map.get(key);
 	}
 

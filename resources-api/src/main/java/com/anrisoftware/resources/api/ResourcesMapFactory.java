@@ -6,10 +6,10 @@ package com.anrisoftware.resources.api;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.2
  */
-public interface ResourcesMapFactory {
+public interface ResourcesMapFactory<ResourceType extends Resource> {
 
 	/**
 	 * Creates a new {@link ResourcesMap}.
 	 */
-	ResourcesMap create();
+	ResourcesMap<ResourceType> create();
 }

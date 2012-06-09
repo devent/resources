@@ -13,7 +13,8 @@ import com.anrisoftware.resources.api.ResourcesMap;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.0
  */
-public abstract class AbstractResourcesMap implements ResourcesMap {
+public abstract class AbstractResourcesMap<ResourceType extends Resource>
+		implements ResourcesMap<ResourceType> {
 
 	private AbstractResourcesMapLogger log;
 
@@ -29,7 +30,7 @@ public abstract class AbstractResourcesMap implements ResourcesMap {
 	}
 
 	@Override
-	public void putResource(Resource resource) throws ResourcesException {
+	public void putResource(ResourceType resource) throws ResourcesException {
 		ResourceKey key = getKey(resource);
 		if (!haveResource(key)) {
 			put(key, resource);
@@ -47,7 +48,7 @@ public abstract class AbstractResourcesMap implements ResourcesMap {
 	 * @param resource
 	 *            the {@link Resource}.
 	 */
-	protected abstract void put(ResourceKey key, Resource resource);
+	protected abstract void put(ResourceKey key, ResourceType resource);
 
 	/**
 	 * Get the resource key for the specified resource.
@@ -57,10 +58,10 @@ public abstract class AbstractResourcesMap implements ResourcesMap {
 	 * 
 	 * @return the {@link ResourceKey} for the resource.
 	 */
-	protected abstract ResourceKey getKey(Resource resource);
+	protected abstract ResourceKey getKey(ResourceType resource);
 
 	@Override
-	public abstract Resource getResource(ResourceKey key);
+	public abstract ResourceType getResource(ResourceKey key);
 
 	@Override
 	public abstract boolean haveResource(ResourceKey key);

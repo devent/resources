@@ -7,7 +7,7 @@ package com.anrisoftware.resources.api;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.2
  */
-public interface ResourcesMap {
+public interface ResourcesMap<ResourceType extends Resource> {
 
 	/**
 	 * <p>
@@ -21,7 +21,7 @@ public interface ResourcesMap {
 	 * @param resource
 	 *            the {@link Resource} that should be added.
 	 */
-	void putResource(Resource resource) throws ResourcesException;
+	void putResource(ResourceType resource) throws ResourcesException;
 
 	/**
 	 * Returns the resource from the map with the specified key.
@@ -32,7 +32,7 @@ public interface ResourcesMap {
 	 * @return the {@link Resource}, or <code>null</code> if no such resource
 	 *         was found in the map.
 	 */
-	Resource getResource(ResourceKey key);
+	ResourceType getResource(ResourceKey key);
 
 	/**
 	 * Check if the resource with the specified key is in the map.

@@ -13,7 +13,7 @@ import java.util.ResourceBundle;
  * @author Erwin Mueller, erwin.mueller@deventm.org
  * @since 1.2
  */
-public interface BundlesMap {
+public interface BundlesMap<ResourceType extends Resource> {
 
 	/**
 	 * <p>
@@ -32,6 +32,7 @@ public interface BundlesMap {
 	 * 
 	 * @return the {@link ResourcesMap} for the resource bundle.
 	 */
-	ResourcesMap getResources(String baseName, ResourceBundle bundle);
+	ResourcesMap<ResourceType> getResources(String baseName,
+			ResourceBundle bundle);
 
 }
