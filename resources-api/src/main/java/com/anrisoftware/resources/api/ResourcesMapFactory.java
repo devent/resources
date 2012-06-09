@@ -11,5 +11,5 @@ public interface ResourcesMapFactory {
 	/**
 	 * Creates a new {@link ResourcesMap}.
 	 */
-	ResourcesMap<?> create();
+	ResourcesMap create();
 }

@@ -5,9 +5,9 @@ package com.anrisoftware.resources.api;
  * Resources with the key that are already in the map are not added.
  * 
  * @author Erwin Mueller, erwin.mueller@deventm.org
- * @since 1.0
+ * @since 1.2
  */
-public interface ResourcesMap<Key> {
+public interface ResourcesMap {
 
 	/**
 	 * <p>
@@ -27,22 +27,22 @@ public interface ResourcesMap<Key> {
 	 * Returns the resource from the map with the specified key.
 	 * 
 	 * @param key
-	 *            the key of the resource.
+	 *            the {@link ResourceKey} of the resource.
 	 * 
 	 * @return the {@link Resource}, or <code>null</code> if no such resource
 	 *         was found in the map.
 	 */
-	Resource getBinary(Key key);
+	Resource getBinary(ResourceKey key);
 
 	/**
 	 * Check if the resource with the specified key is in the map.
 	 * 
 	 * @param key
-	 *            the key of the resource.
+	 *            the {@link ResourceKey} of the resource.
 	 * 
 	 * @return <code>true</code> if the resource is in the map,
 	 *         <code>false</code> otherwise.
 	 */
-	boolean haveBinary(Key key);
+	boolean haveBinary(ResourceKey key);
 
 }
