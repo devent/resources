@@ -20,11 +20,11 @@ import static java.lang.String.format;
 import java.awt.Dimension;
 import java.awt.Image;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
-
-import jakarta.inject.Inject;
 
 import com.anrisoftware.resources.getbundle.external.GetBundle;
 import com.anrisoftware.resources.images.external.ImageResolution;
@@ -34,6 +34,8 @@ import com.anrisoftware.resources.images.external.ImageScalingWorkerFactory;
 import com.anrisoftware.resources.images.external.ImagesBundlesMap;
 import com.anrisoftware.resources.images.external.ImagesMap;
 import com.google.inject.assistedinject.Assisted;
+
+import jakarta.inject.Inject;
 
 class ImagesWorker {
 
@@ -155,8 +157,8 @@ class ImagesWorker {
 
     private URL createURL(String value) {
         try {
-            return new URL(value);
-        } catch (MalformedURLException e) {
+			return new URI(value).toURL();
+		} catch (URISyntaxException | MalformedURLException e) {
             ClassLoader cl = getBundle.getClassLoader();
             if (cl == null) {
                 cl = ImagesImpl.class.getClassLoader();

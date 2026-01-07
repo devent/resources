@@ -57,7 +57,6 @@ public class AttributeRendererFactory {
      *
      * @since 4.5.2
      */
-    @SuppressWarnings("serial")
     public static <T> StAttributeRenderer<T> wrap(final Class<T> type, final AttributeRenderer<T> renderer) {
         return new StAttributeRenderer<>() {
 

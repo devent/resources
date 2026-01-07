@@ -16,11 +16,11 @@
 package com.anrisoftware.resources.binary.internal.binaries;
 
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.ResourceBundle;
-
-import jakarta.inject.Inject;
 
 import com.anrisoftware.resources.binary.external.BinariesBundlesMap;
 import com.anrisoftware.resources.binary.external.BinariesMap;
@@ -28,6 +28,8 @@ import com.anrisoftware.resources.binary.external.BinaryResource;
 import com.anrisoftware.resources.binary.external.BinaryResourceFactory;
 import com.anrisoftware.resources.getbundle.external.GetBundle;
 import com.google.inject.assistedinject.Assisted;
+
+import jakarta.inject.Inject;
 
 class BinariesWorker {
 
@@ -104,8 +106,8 @@ class BinariesWorker {
 
     private URL createURL(String value, ClassLoader classLoader) {
         try {
-            return new URL(value);
-        } catch (MalformedURLException e) {
+			return new URI(value).toURL();
+		} catch (IllegalArgumentException | URISyntaxException | MalformedURLException e) {
             if (classLoader == null) {
                 classLoader = BinariesImpl.class.getClassLoader();
             }

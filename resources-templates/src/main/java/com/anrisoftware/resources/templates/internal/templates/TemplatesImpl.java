@@ -18,6 +18,8 @@ package com.anrisoftware.resources.templates.internal.templates;
 import java.io.IOException;
 import java.io.Serializable;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Locale;
@@ -210,8 +212,8 @@ class TemplatesImpl implements Templates {
 
     private URL parseURL(String string) {
         try {
-            return new URL(string);
-        } catch (MalformedURLException e) {
+			return new URI(string).toURL();
+		} catch (IllegalArgumentException | URISyntaxException | MalformedURLException e) {
             URL url = getClassLoader().getResource(string);
             return log.checkResourceURL(url, string);
         }

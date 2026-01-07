@@ -16,6 +16,8 @@
 package com.anrisoftware.resources.texts.internal.texts;
 
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.Locale;
@@ -242,8 +244,8 @@ class TextsImpl implements Texts {
 
     private URL createURL(String urlString) {
         try {
-            return new URL(urlString);
-        } catch (MalformedURLException e) {
+            return new URI(urlString).toURL();
+        } catch (IllegalArgumentException | URISyntaxException | MalformedURLException e) {
             URL url = getClassLoader().getResource(urlString);
             return log.checkResourceURL(url, urlString);
         }

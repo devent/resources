@@ -21,11 +21,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import jakarta.inject.Inject;
-
 import com.anrisoftware.resources.images.external.ImageResolution;
 import com.anrisoftware.resources.images.external.ImageResource;
 import com.anrisoftware.resources.images.external.ImagesMap;
+
+import jakarta.inject.Inject;
 
 class ImagesMapImpl implements ImagesMap {
 
@@ -66,7 +66,6 @@ class ImagesMapImpl implements ImagesMap {
         imagesCache.put(name, entry);
     }
 
-    @SuppressWarnings("serial")
     private Map<Dimension, ImageResource> dimensionEntry(String name, ImageResource image) {
         Map<Dimension, ImageResource> entry = imagesCache.get(name);
         if (entry == null) {
