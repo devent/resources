@@ -15,7 +15,7 @@
  */
 package com.anrisoftware.resources.images.internal.images
 
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty
 
 import com.anrisoftware.resources.images.external.ImageResolution

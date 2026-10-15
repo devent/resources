@@ -15,18 +15,9 @@
  */
 package com.anrisoftware.resources.images.internal.images
 
-import static javax.swing.SwingUtilities.invokeAndWait
-
-import java.awt.Dimension
-
-import javax.swing.ImageIcon
-import javax.swing.JFrame
-import javax.swing.JLabel
-
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty
 
-import com.anrisoftware.globalpom.utils.frametesting.FrameTestingFactory
 import com.anrisoftware.resources.images.external.ImageResolution
 import com.anrisoftware.resources.images.external.ImageResource
 import com.anrisoftware.resources.images.external.ImageResourceFactory
@@ -70,23 +61,6 @@ class ImageResourcesCachedSingleMapTest extends AbstractImageResourcesTest {
         Images images = createFactory().create "Images"
         def title = "${getClass().simpleName}-resize image, same image"
         def label
-        def frameTesting = injector.getInstance(FrameTestingFactory).create title: title, size: new Dimension(270, 270), createComponent: { JFrame frame ->
-            label = new JLabel()
-            return label
-        }
-        frameTesting().withFixture({
-            invokeAndWait {
-                label.setIcon new ImageIcon(images.getResource("test", Locale.US, new Dimension(112, 112)).getImage())
-            }
-        }, {
-            invokeAndWait {
-                label.setIcon new ImageIcon(images.getResource("test", Locale.US, new Dimension(250, 250)).getImage())
-            }
-        }, {
-            invokeAndWait {
-                label.setIcon new ImageIcon(images.getResource("test", Locale.US, new Dimension(112, 112)).getImage())
-            }
-        })
     }
 
     @Override

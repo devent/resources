@@ -22,8 +22,6 @@ import java.awt.Dimension
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 
-import com.anrisoftware.globalpom.utils.frametesting.FrameTestingModule
-import com.anrisoftware.globalpom.utils.imagetesting.ImageTestingModule
 import com.google.inject.Guice
 import com.google.inject.Injector
 
@@ -56,7 +54,6 @@ abstract class AbstractImageResourcesTestUtils {
 
     Injector createInjector() {
         Guice.createInjector(
-                new ImageTestingModule(), new FrameTestingModule(),
                 imagesModule, mapModule, scalingWorkerModule)
     }
 

@@ -15,15 +15,15 @@
  */
 package com.anrisoftware.resources.images.internal.images
 
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty
 
-import com.anrisoftware.resources.images.internal.AbstractImageResourcesTest
 import com.anrisoftware.resources.images.external.ImageResolution
 import com.anrisoftware.resources.images.external.ImageResource
 import com.anrisoftware.resources.images.external.ImageResourceFactory
 import com.anrisoftware.resources.images.external.ImagesFactory
 import com.anrisoftware.resources.images.external.ImagesMapFactory
+import com.anrisoftware.resources.images.internal.AbstractImageResourcesTest
 import com.anrisoftware.resources.images.internal.mapcachedresolutions.ResourcesImagesCachedResolutionsMapModule
 import com.anrisoftware.resources.images.internal.scaling.ResourcesSmoothScalingModule
 

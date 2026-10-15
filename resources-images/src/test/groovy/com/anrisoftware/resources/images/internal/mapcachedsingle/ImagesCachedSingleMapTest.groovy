@@ -17,18 +17,19 @@ package com.anrisoftware.resources.images.internal.mapcachedsingle
 
 import static com.anrisoftware.globalpom.utils.TestUtils.*
 import static com.google.inject.Guice.createInjector
-import groovy.util.logging.Slf4j
 
 import java.awt.Dimension
 
-import org.junit.BeforeClass
-import org.junit.Test
+import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.Test
 
 import com.anrisoftware.resources.images.external.ImageResolution
 import com.anrisoftware.resources.images.external.ImageResourceFactory
 import com.anrisoftware.resources.images.external.ImagesMapFactory
 import com.anrisoftware.resources.images.internal.resource.ImageResourceModule
 import com.google.inject.Injector
+
+import groovy.util.logging.Slf4j
 
 @Slf4j
 class ImagesCachedSingleMapTest {
@@ -234,7 +235,7 @@ class ImagesCachedSingleMapTest {
 
     static URL testLdpi = ImagesCachedSingleMapTest.class.getResource("/com/anrisoftware/resources/images/resources/images/ldpi/test.png")
 
-    @BeforeClass
+    @BeforeAll
     static void createFactory() {
         toStringStyle
         this.injector = createInjector(

@@ -17,8 +17,6 @@ package com.anrisoftware.resources.images.internal
 
 import java.awt.Dimension
 
-import com.anrisoftware.globalpom.utils.imagetesting.ShowImagesFrameFactory
-
 abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtils {
 
     static IMAGE_NAME = "logo"
@@ -38,10 +36,6 @@ abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtil
         assert image.image != null
         assert image.URL.toString() =~ "com/anrisoftware/resources/images/logos/de/ldpi/x-mail-distribution-list.png"
         assert image.getSizePx() == size
-
-        def frameFactory = injector.getInstance ShowImagesFrameFactory
-        def frame = frameFactory.create image: image.image, size: image.size
-        frame()
     }
 
     void "load image with resize and ldpi"() {
@@ -59,10 +53,6 @@ abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtil
         assert image.image != null
         assert image.URL == null
         assert image.getSizePx() == size
-
-        def frameFactory = injector.getInstance ShowImagesFrameFactory
-        def frame = frameFactory.create image: image.image, size: image.size
-        frame()
     }
 
     void "load image with resize and xhdpi"() {
@@ -80,10 +70,6 @@ abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtil
         assert image.image != null
         assert image.URL == null
         assert image.getSizePx() == size
-
-        def frameFactory = injector.getInstance ShowImagesFrameFactory
-        def frame = frameFactory.create image: image.image, size: image.size
-        frame()
     }
 
     void "same image with different sizes"() {
@@ -100,12 +86,6 @@ abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtil
         assertImage res[1], null, 230, 230
         assertImage res[2], null, 260, 260
         assertImage res[3], null, 455, 455, "com/anrisoftware/resources/images/logos/de/xhdpi/x-mail-distribution-list.png"
-
-        def frameFactory = injector.getInstance ShowImagesFrameFactory
-        def frame = frameFactory.create images: res.inject([], { list, value ->
-            list << value.image
-        })
-        frame()
     }
 
     void "same image with different sizes and auto-resolution"() {
@@ -134,12 +114,6 @@ abstract class AbstractImageResourcesTest extends AbstractImageResourcesTestUtil
         assertImage res[7], null, 400, 400
         assertImage res[8], null, 455, 455, "com/anrisoftware/resources/images/logos/de/xhdpi/x-mail-distribution-list.png"
         assertImage res[9], null, 600, 600
-
-        def frameFactory = injector.getInstance ShowImagesFrameFactory
-        def frame = frameFactory.create images: res.inject([], { list, value ->
-            list << value.image
-        })
-        frame()
     }
 
     /**
